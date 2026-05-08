@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Ponds - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h3>Ponds</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for pond in page_obj %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>{{ pond.pond_code }}</h5>
+                            <p>Facility: {{ pond.facility.facility_name }}</p>
+                            <p>Volume: {{ pond.volume_m3 }} m³</p>
+                            <p>Status: {% if pond.active %}Active{% else %}Inactive{% endif %}</p>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No ponds found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

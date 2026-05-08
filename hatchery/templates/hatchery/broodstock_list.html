@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Broodstock - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4><i class="fas fa-dna"></i> Broodstock Management</h4>
+        <a href="{% url 'hatchery:broodstock_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Broodstock
+        </a>
+    </div>
+    <div class="card-body">
+        {% if page_obj %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tag ID</th>
+                        <th>Species</th>
+                        <th>Generation</th>
+                        <th>Inbreeding Coeff</th>
+                        <th>Birth Date</th>
+                        <th>Age</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stock in page_obj %}
+                    <tr>
+                        <td><strong>{{ stock.tag_id }}</strong></td>
+                        <td>{{ stock.species.common_name }}</td>
+                        <td>
+                            {% if stock.generation %}
+                                F{{ stock.generation }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ stock.inbreeding_coefficient|default:"-" }}</td>
+                        <td>{{ stock.birth_date|date:"Y-m-d"|default:"-" }}</td>
+                        <td>
+                            {% if stock.birth_date %}
+                                {{ stock.birth_date|timesince }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ stock.created_at|date:"Y-m-d" }}</td>
+                    </table>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        &laquo; Previous
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        Next &raquo;
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-database fa-3x mb-3 d-block"></i>
+            <h5>No broodstock found</h5>
+            <p>Click the "Add Broodstock" button to add your first broodstock.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

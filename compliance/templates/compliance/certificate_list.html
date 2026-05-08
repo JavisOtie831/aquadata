@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Export Certificates - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h3>Export Certificates</h3>
+        </div>
+        <div class="card-body">
+            <p>Total certificates: {{ page_obj.paginator.count }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

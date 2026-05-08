@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Order - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h3>Create New Sales Order</h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="customer" class="form-label">Customer</label>
+                    <select name="customer" id="customer" class="form-control">
+                        {% for customer in customers %}
+                        <option value="{{ customer.id }}">{{ customer.business_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

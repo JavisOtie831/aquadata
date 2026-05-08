@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}Batches - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4><i class="fas fa-layer-group"></i> Fish Batches</h4>
+        <div>
+            <a href="{% url 'hatchery:batch_create' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Batch
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if page_obj %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-primary">
+                    <tr class="text-center">
+                        <th style="width: 15%">Batch Code</th>
+                        <th style="width: 15%">Species</th>
+                        <th style="width: 10%">Initial Qty</th>
+                        <th style="width: 10%">Current Qty</th>
+                        <th style="width: 15%">Hatch Date</th>
+                        <th style="width: 15%">Status</th>
+                        <th style="width: 20%">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for batch in page_obj %}
+                    <tr class="text-center align-middle">
+                        <td><strong>{{ batch.batch_code }}</strong></td>
+                        <td>{{ batch.species.common_name }}</td>
+                        <td>{{ batch.initial_quantity|default:"0" }}</td>
+                        <td>{{ batch.current_quantity|default:"0" }}</td>
+                        <td>{{ batch.hatch_date|date:"Y-m-d" }}</td>
+                        <td>
+                            {% if batch.status == 'growout' %}
+                                <span class="badge bg-success px-3 py-2">Growout</span>
+                            {% elif batch.status == 'nursery' %}
+                                <span class="badge bg-info px-3 py-2">Nursery</span>
+                            {% elif batch.status == 'harvested' %}
+                                <span class="badge bg-warning px-3 py-2">Harvested</span>
+                            {% else %}
+                                <span class="badge bg-secondary px-3 py-2">{{ batch.status|title }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'hatchery:batch_detail' batch.id %}"
+                                   class="btn btn-sm btn-outline-info" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'hatchery:batch_update' batch.id %}"
+                                   class="btn btn-sm btn-outline-warning" title="Edit Batch">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'hatchery:batch_delete' batch.id %}"
+                                   class="btn btn-sm btn-outline-danger" title="Delete Batch"
+                                   onclick="return confirm('Are you sure you want to delete batch {{ batch.batch_code }}?');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <div class="alert alert-info text-center py-5">
+            <i class="fas fa-database fa-3x mb-3 d-block"></i>
+            <h5>No batches found</h5>
+            <p>Click the "New Batch" button to create your first batch.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

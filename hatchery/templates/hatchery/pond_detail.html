@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Pond Details - {{ pond.pond_code }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4><i class="fas fa-water"></i> Pond: {{ pond.pond_code }}</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-bordered">
+                    <tr><th width="40%">Facility:</th><td>{{ pond.facility.facility_name }}</td></tr>
+                    <tr><th>Volume:</th><td>{{ pond.volume_m3 }} m³</td></tr>
+                    <tr><th>Current Batch:</th><td>{{ pond.current_batch.batch_code|default:"Empty" }}</td></tr>
+                    <tr><th>Status:</th><td>{% if pond.active %}Active{% else %}Inactive{% endif %}</td></tr>
+                    <tr><th>QR Code UUID:</th><td><code>{{ pond.qr_code_uuid|default:"Not generated" }}</code></td></tr>
+                    <tr><th>Created:</th><td>{{ pond.created_at|date:"Y-m-d H:i" }}</td></tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h6>Recent Water Quality Logs</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>Date</th><th>pH</th><th>Temp</th><th>DO</th></tr>
+                                </thead>
+                                <tbody>
+                                    {% for log in water_quality_logs %}
+                                    <tr>
+                                        <td>{{ log.logged_at|date:"m-d H:i" }}</td>
+                                        <td>{{ log.ph }}</td>
+                                        <td>{{ log.temperature_c }}</td>
+                                        <td>{{ log.dissolved_oxygen_mgl }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4" class="text-center">No logs yet</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

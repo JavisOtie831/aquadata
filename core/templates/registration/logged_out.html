@@ -1,0 +1,25 @@
+<!-- core/templates/registration/logged_out.html -->
+{% extends 'base.html' %}
+
+{% block title %}Logged Out - AquaTrace 2026{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-check-circle"></i> Logged Out Successfully</h5>
+            </div>
+            <div class="card-body text-center">
+                <p>You have been successfully logged out of AquaTrace 2026.</p>
+                <a href="{% url 'login' %}" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login Again
+                </a>
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

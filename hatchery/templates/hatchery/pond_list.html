@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Ponds - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4><i class="fas fa-water"></i> Ponds</h4>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for pond in page_obj %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5>{{ pond.pond_code }}</h5>
+                        <p><strong>Facility:</strong> {{ pond.facility.facility_name }}</p>
+                        <p><strong>Volume:</strong> {{ pond.volume_m3 }} m³</p>
+                        <p><strong>Status:</strong>
+                            {% if pond.active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'hatchery:pond_detail' pond.id %}" class="btn btn-sm btn-info">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">No ponds found.</div>
+            {% endfor %}
+        </div>
+        {% include 'includes/pagination.html' %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Species - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-plus-circle"></i> Add New Fish Species</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Common Name *</label>
+                        <input type="text" name="common_name" class="form-control"
+                               placeholder="e.g., Nile Tilapia" required autofocus>
+                        <small class="text-muted">This will appear in dropdown menus</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Scientific Name *</label>
+                        <input type="text" name="scientific_name" class="form-control"
+                               placeholder="e.g., Oreochromis niloticus" required>
+                        <small class="text-muted">Scientific/Latin name</small>
+                    </div>
+
+                    <hr>
+
+                    <div class="text-end">
+                        <a href="{% url 'core:species_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Species
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6><i class="fas fa-info-circle"></i> Example Species:</h6>
+                <ul class="small text-muted">
+                    <li>Nile Tilapia - Oreochromis niloticus</li>
+                    <li>African Catfish - Clarias gariepinus</li>
+                    <li>Rainbow Trout - Oncorhynchus mykiss</li>
+                    <li>Common Carp - Cyprinus carpio</li>
+                    <li>Milkfish - Chanos chanos</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Feed Logs - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4><i class="fas fa-apple-alt"></i> Feed Logs</h4>
+        <a href="{% url 'hatchery:feed_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Feed Record
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped datatable">
+                <thead>
+                    <tr>
+                        <th>Date/Time</th>
+                        <th>Batch</th>
+                        <th>Feed Type</th>
+                        <th>Quantity (kg)</th>
+                        <th>Cost/kg</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in page_obj %}
+                    <tr>
+                        <td>{{ log.feeding_time|date:"Y-m-d H:i" }}</td>
+                        <td>{{ log.batch.batch_code }}</td>
+                        <td>{{ log.feed_type.name }}</td>
+                        <td>{{ log.quantity_kg }}</td>
+                        <td>{{ log.feed_cost_per_kg|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center">No feed records found.{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'includes/pagination.html' %}
+    </div>
+</div>
+{% endblock %}

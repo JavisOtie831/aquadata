@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Species - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4><i class="fas fa-exclamation-triangle"></i> Delete Species</h4>
+            </div>
+            <div class="card-body text-center">
+                <p>Are you sure you want to delete <strong>{{ species.common_name }}</strong>?</p>
+
+                {% if species.batches.count > 0 or species.broodstock_set.count > 0 %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-warning"></i>
+                    <strong>Warning:</strong> This species is being used in:
+                    <ul class="text-start mt-2">
+                        {% if species.batches.count > 0 %}
+                        <li>{{ species.batches.count }} batch(es)</li>
+                        {% endif %}
+                        {% if species.broodstock_set.count > 0 %}
+                        <li>{{ species.broodstock_set.count }} broodstock record(s)</li>
+                        {% endif %}
+                    </ul>
+                    This species cannot be deleted while referenced by other records.
+                </div>
+                <a href="{% url 'core:species_list' %}" class="btn btn-secondary">Go Back</a>
+                {% else %}
+                <p class="text-danger">This action cannot be undone!</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <a href="{% url 'core:species_list' %}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

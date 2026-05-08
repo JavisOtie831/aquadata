@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card" style="background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%); border: none;">
+                <div class="card-body">
+                    <h4 class="mb-0 text-white">
+                        <i class="fas fa-waveform"></i> Welcome back, {{ user.username }}!
+                    </h4>
+                    <p class="mb-0 mt-2 text-white-50">
+                        <i class="fas fa-clock"></i> Last login: {{ user.last_login|date:"F j, Y, g:i a"|default:"First login" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards - Uniform Light Blue Theme -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); border: none; color: white;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title" style="color: rgba(255,255,255,0.9);">Total Batches</h6>
+                            <h2 class="mb-0">{{ total_batches }}</h2>
+                        </div>
+                        <i class="fas fa-layer-group fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); border: none; color: white;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title" style="color: rgba(255,255,255,0.9);">Active Batches</h6>
+                            <h2 class="mb-0">{{ active_batches }}</h2>
+                        </div>
+                        <i class="fas fa-play-circle fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); border: none; color: white;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title" style="color: rgba(255,255,255,0.9);">System Users</h6>
+                            <h2 class="mb-0">{{ total_users }}</h2>
+                        </div>
+                        <i class="fas fa-users fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); border: none; color: white;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title" style="color: rgba(255,255,255,0.9);">Active Users</h6>
+                            <h2 class="mb-0">{{ active_users }}</h2>
+                        </div>
+                        <i class="fas fa-user-check fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role-specific Quick Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header" style="background: #e3f2fd; border-bottom: 1px solid #bbdef5;">
+                    <h5 style="color: #1565c0;"><i class="fas fa-bolt"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% if user.role == 'admin' %}
+                        <div class="col-md-3 mb-3">
+                            <a href="/admin/" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-cog fa-2x d-block mb-2"></i>
+                                Admin Panel
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'core:user_list' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-users fa-2x d-block mb-2"></i>
+                                Manage Users
+                            </a>
+                        </div>
+                        {% endif %}
+
+                        {% if user.role == 'admin' or user.role == 'manager' %}
+                        <div class="col-md-3 mb-3">
+                            <a href="#" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-chart-line fa-2x d-block mb-2"></i>
+                                Reports
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="#" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-file-pdf fa-2x d-block mb-2"></i>
+                                Export Certificates
+                            </a>
+                        </div>
+                        {% endif %}
+
+                        {% if user.role == 'tech' %}
+                        <div class="col-md-3 mb-3">
+                            <a href="#" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-qrcode fa-2x d-block mb-2"></i>
+                                Scan QR Code
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'hatchery:water_quality_create' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-tint fa-2x d-block mb-2"></i>
+                                Log Water Quality
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'hatchery:feed_create' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-apple-alt fa-2x d-block mb-2"></i>
+                                Log Feeding
+                            </a>
+                        </div>
+                        {% endif %}
+
+                        {% if user.role == 'vet' %}
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'hatchery:health_create' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-stethoscope fa-2x d-block mb-2"></i>
+                                Health Inspection
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="#" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-camera fa-2x d-block mb-2"></i>
+                                Upload Images
+                            </a>
+                        </div>
+                        {% endif %}
+
+                        <!-- Common Quick Actions for all users -->
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'hatchery:batch_list' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-layer-group fa-2x d-block mb-2"></i>
+                                View Batches
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'hatchery:water_quality_list' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-chart-line fa-2x d-block mb-2"></i>
+                                Water Quality
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{% url 'hatchery:movement_list' %}" class="btn w-100 py-3" style="background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%); color: white; border: none;">
+                                <i class="fas fa-exchange-alt fa-2x d-block mb-2"></i>
+                                Fish Movements
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header" style="background: #e3f2fd; border-bottom: 1px solid #bbdef5;">
+                    <h5 style="color: #1565c0;"><i class="fas fa-history"></i> Recent Water Quality Logs</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_water_quality %}
+                    <div class="list-group">
+                        {% for log in recent_water_quality %}
+                        <div class="list-group-item" style="border-left: 3px solid #42a5f5;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ log.pond.pond_code }}</strong> - pH: {{ log.ph }}, Temp: {{ log.temperature_c }}°C
+                                </div>
+                                <small class="text-muted">{{ log.logged_at|timesince }} ago</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center">No recent water quality logs.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header" style="background: #e3f2fd; border-bottom: 1px solid #bbdef5;">
+                    <h5 style="color: #1565c0;"><i class="fas fa-tasks"></i> Recent Fish Movements</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_movements %}
+                    <div class="list-group">
+                        {% for movement in recent_movements %}
+                        <div class="list-group-item" style="border-left: 3px solid #42a5f5;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ movement.quantity_moved }}</strong> fish moved from
+                                    {{ movement.from_pond.pond_code|default:"Hatchery" }} to {{ movement.to_pond.pond_code }}
+                                </div>
+                                <small class="text-muted">{{ movement.movement_date|timesince }} ago</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center">No recent fish movements.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Batch - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-plus-circle"></i> Create New Batch</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Batch Code *</label>
+                            <input type="text" name="batch_code" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Species *</label>
+                                                    <!-- This automatically shows all species from the database -->
+                        <select name="species" class="form-control" required>
+                            <option value="">Select Species</option>
+                            {% for species in species_list %}
+                            <option value="{{ species.id }}">{{ species.common_name }}</option>
+                            {% endfor %}
+                        </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Initial Quantity *</label>
+                            <input type="number" name="initial_quantity" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hatch Date *</label>
+                            <input type="date" name="hatch_date" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Source Hatchery</label>
+                            <select name="source_hatchery" class="form-control">
+                                <option value="">None</option>
+                                {% for facility in facilities %}
+                                <option value="{{ facility.id }}">{{ facility.facility_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-control">
+                                <option value="nursery">Nursery</option>
+                                <option value="growout">Growout</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Parent Male (Broodstock)</label>
+                            <select name="parent_male" class="form-control">
+                                <option value="">None</option>
+                                {% for stock in broodstock %}
+                                <option value="{{ stock.id }}">{{ stock.tag_id }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Parent Female (Broodstock)</label>
+                            <select name="parent_female" class="form-control">
+                                <option value="">None</option>
+                                {% for stock in broodstock %}
+                                <option value="{{ stock.id }}">{{ stock.tag_id }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="text-end">
+                        <a href="{% url 'hatchery:batch_list' %}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Create Batch</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Customers - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h3>Customers</h3>
+        </div>
+        <div class="card-body">
+            <div class="list-group">
+                {% for customer in page_obj %}
+                <div class="list-group-item">
+                    <h5>{{ customer.business_name }}</h5>
+                    <p class="mb-1">Country: {{ customer.country }}</p>
+                    <small>Email: {{ customer.email }}</small>
+                </div>
+                {% empty %}
+                <p>No customers found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

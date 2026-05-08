@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Batch - {{ batch.batch_code }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-edit"></i> Update Batch: {{ batch.batch_code }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Batch Code</label>
+                            <input type="text" name="batch_code" class="form-control" value="{{ batch.batch_code }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Species</label>
+                            <select name="species" class="form-control" required>
+                                {% for species in species_list %}
+                                <option value="{{ species.id }}" {% if batch.species.id == species.id %}selected{% endif %}>
+                                    {{ species.common_name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Initial Quantity</label>
+                            <input type="number" name="initial_quantity" class="form-control" value="{{ batch.initial_quantity }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Current Quantity</label>
+                            <input type="number" name="current_quantity" class="form-control" value="{{ batch.current_quantity }}" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Hatch Date</label>
+                            <input type="date" name="hatch_date" class="form-control" value="{{ batch.hatch_date|date:'Y-m-d' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-control">
+                                <option value="nursery" {% if batch.status == 'nursery' %}selected{% endif %}>Nursery</option>
+                                <option value="growout" {% if batch.status == 'growout' %}selected{% endif %}>Growout</option>
+                                <option value="harvested" {% if batch.status == 'harvested' %}selected{% endif %}>Harvested</option>
+                                <option value="culled" {% if batch.status == 'culled' %}selected{% endif %}>Culled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Source Hatchery</label>
+                        <select name="source_hatchery" class="form-control">
+                            <option value="">None</option>
+                            {% for facility in facilities %}
+                            <option value="{{ facility.id }}" {% if batch.source_hatchery.id == facility.id %}selected{% endif %}>
+                                {{ facility.facility_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <hr>
+                    <div class="text-end">
+                        <a href="{% url 'hatchery:batch_detail' batch.id %}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Batch</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

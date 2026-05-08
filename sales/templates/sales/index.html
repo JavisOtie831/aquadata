@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales Dashboard - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Sales Management</h1>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Total Orders</h5>
+                    <h2>{{ total_orders }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Pending Orders</h5>
+                    <h2>{{ pending_orders }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

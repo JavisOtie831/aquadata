@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Details - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h3>Order Details</h3>
+        </div>
+        <div class="card-body">
+            <p>Order ID: {{ order.id }}</p>
+            <p>Status: {{ order.status }}</p>
+            <p>Order Date: {{ order.order_date }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

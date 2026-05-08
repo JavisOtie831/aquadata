@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Water Quality - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-tint"></i> Log Water Quality</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Batch</label>
+                        <select name="batch" class="form-control" required>
+                            {% for batch in batches %}
+                            <option value="{{ batch.id }}">{{ batch.batch_code }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Pond</label>
+                        <select name="pond" class="form-control" required>
+                            {% for pond in ponds %}
+                            <option value="{{ pond.id }}">{{ pond.pond_code }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">pH</label>
+                            <input type="number" step="0.1" name="ph" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Temperature (°C)</label>
+                            <input type="number" step="0.1" name="temperature" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Dissolved Oxygen (mg/l)</label>
+                            <input type="number" step="0.1" name="dissolved_oxygen" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ammonia (mg/l)</label>
+                            <input type="number" step="0.01" name="ammonia" class="form-control">
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <a href="{% url 'hatchery:water_quality_list' %}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Save Log</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

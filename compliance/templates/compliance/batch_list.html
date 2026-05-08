@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Batches - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h3>Batches</h3>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Batch Code</th>
+                        <th>Species</th>
+                        <th>Quantity</th>
+                        <th>Hatch Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for batch in page_obj %}
+                    <tr>
+                        <td>{{ batch.batch_code }}</td>
+                        <td>{{ batch.species.common_name }}</td>
+                        <td>{{ batch.current_quantity }} / {{ batch.initial_quantity }}</td>
+                        <td>{{ batch.hatch_date }}</td>
+                        <td>{{ batch.status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No batches found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

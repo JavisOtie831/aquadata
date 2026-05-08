@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Mortality Records - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4><i class="fas fa-skull-crossbones"></i> Mortality Records</h4>
+        <a href="{% url 'hatchery:mortality_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Mortality Record
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped datatable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Batch</th>
+                        <th>Pond</th>
+                        <th>Quantity</th>
+                        <th>Probable Cause</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in page_obj %}
+                    <tr>
+                        <td>{{ log.logged_at|date:"Y-m-d H:i" }}</td>
+                        <td>{{ log.batch.batch_code }}</td>
+                        <td>{{ log.pond.pond_code }}</td>
+                        <td>{{ log.quantity_dead }}</td>
+                        <td>{{ log.probable_cause|truncatechars:50|default:"-" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center">No mortality records found.{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'includes/pagination.html' %}
+    </div>
+</div>
+{% endblock %}

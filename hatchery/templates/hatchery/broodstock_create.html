@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Broodstock - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-dna"></i> Add New Broodstock</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tag ID *</label>
+                            <input type="text" name="tag_id" class="form-control" required
+                                   placeholder="e.g., B-001-2024">
+                            <small class="text-muted">Unique identifier for this broodstock</small>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Species *</label>
+                            <!-- This automatically shows all species from the database -->
+                        <select name="species" class="form-control" required>
+                            <option value="">Select Species</option>
+                            {% for species in species_list %}
+                            <option value="{{ species.id }}">{{ species.common_name }}</option>
+                            {% endfor %}
+                        </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Generation</label>
+                            <select name="generation" class="form-control">
+                                <option value="">Select Generation</option>
+                                <option value="0">F0 (Wild)</option>
+                                <option value="1">F1</option>
+                                <option value="2">F2</option>
+                                <option value="3">F3</option>
+                                <option value="4">F4</option>
+                                <option value="5">F5</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Inbreeding Coefficient</label>
+                            <input type="number" step="0.001" name="inbreeding_coefficient"
+                                   class="form-control" placeholder="0.000 - 1.000">
+                            <small class="text-muted">Value between 0 and 1</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Birth Date</label>
+                        <input type="date" name="birth_date" class="form-control">
+                    </div>
+
+                    <hr>
+
+                    <div class="text-end">
+                        <a href="{% url 'hatchery:broodstock_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Broodstock
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

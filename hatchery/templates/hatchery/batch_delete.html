@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Batch - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h4>
+            </div>
+            <div class="card-body text-center">
+                <p>Are you sure you want to delete batch <strong>{{ batch.batch_code }}</strong>?</p>
+                <p class="text-danger">This action cannot be undone!</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <a href="{% url 'hatchery:batch_detail' batch.id %}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

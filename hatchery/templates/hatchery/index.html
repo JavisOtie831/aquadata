@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Hatchery Dashboard - AquaTrace{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Hatchery Management</h1>
+    <p>Welcome to the hatchery dashboard.</p>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Total Ponds</h5>
+                    <h2>{{ total_ponds }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Active Batches</h5>
+                    <h2>{{ active_batches }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
